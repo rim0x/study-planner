@@ -1,0 +1,71 @@
+/* Each theme is the same set of colours with different values.
+   To make a new theme: copy a block, change the colours, then add its name
+   to THEMES in js/pages/look.js and to each language in js/i18n.js. */
+
+:root,
+[data-theme="blue"] {
+  --back: #cfe6f8;
+  --glow: #e6f3fd;
+  --paper: #ffffff;
+  --ink: #12304a;
+  --muted: #3d5a72;
+  --button: #1d5c96;
+  --line: #86b2d6;
+  --desk: #7fadd2;
+}
+
+[data-theme="red"] {
+  --back: #fbd3d0;
+  --glow: #fee8e6;
+  --paper: #ffffff;
+  --ink: #451a1c;
+  --muted: #744649;
+  --button: #ad2b34;
+  --line: #dc9996;
+  --desk: #d98f8c;
+}
+
+[data-theme="green"] {
+  --back: #d0edcf;
+  --glow: #e8f8e6;
+  --paper: #ffffff;
+  --ink: #16341c;
+  --muted: #3e5c44;
+  --button: #256d39;
+  --line: #8dc293;
+  --desk: #86bd8d;
+}
+
+[data-theme="yellow"] {
+  --back: #ffeda6;
+  --glow: #fff8d6;
+  --paper: #ffffff;
+  --ink: #3a2e08;
+  --muted: #65552e;
+  --button: #6e5000;
+  --line: #d6b95c;
+  --desk: #dbb84c;
+}
+
+[data-theme="white"] {
+  --back: #ffffff;
+  --glow: #f1f2f6;
+  --paper: #ffffff;
+  --ink: #1e212b;
+  --muted: #585d6c;
+  --button: #2b3040;
+  --line: #b9bdc9;
+  --desk: #d3d6df;
+}
+
+/* Book covers. They stay the same in every theme, and white text is readable on all. */
+:root {
+  --navy: #2f4a80;
+  --rose: #b03a5b;
+  --teal: #1f6b6b;
+  --ochre: #8a5a00;
+  --plum: #7a3b69;
+  --moss: #55682a;
+  --brick: #a2402f;
+  --slate: #55586a;
+}

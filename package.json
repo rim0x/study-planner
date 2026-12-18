@@ -1,0 +1,10 @@
+{
+  "name": "study-planner",
+  "version": "0.4.0",
+  "private": true,
+  "description": "A calm study planner in English, French and Arabic.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
