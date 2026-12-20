@@ -1,6 +1,7 @@
 # Study planner
 
 A calm study planner that works in English, French and Arabic. It turns "250 things to memorize, exam in 26 days" into "40 minutes a day", recommends a study method, and suggests a new plan when days are missed.
+**Try it live:** https://rim0x.github.io/study-planner/
 
 ![The welcome page: the name, a Start organizing button and books on a desk](docs/home.png)
 
