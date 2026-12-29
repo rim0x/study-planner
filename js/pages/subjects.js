@@ -34,7 +34,7 @@ export function subjectsPage(app) {
       el("span", { textContent: nextText(app, subject) })))));
 
   const isEmpty = state.subjects.length === 0;
-  const hasPlan = todayTasks(state.subjects).length > 0;
+  const hasPlan = todayTasks(state.subjects, new Date(), state.week).length > 0;
   return {
     title: t("mySubjects"),
     content: el("div", { className: "page" },
@@ -45,7 +45,9 @@ export function subjectsPage(app) {
         : el("p", { className: "hint", textContent: t("tapSubject") }),
       pile,
       hasPlan ? el("a", { className: "button", href: "#today", textContent: t("seeToday") }) : null,
-      el("p", { className: "links" }, el("a", { href: "#methods", textContent: t("allMethods") }))),
+      el("p", { className: "links" }, 
+        el("a", { href: "#methods", textContent: t("allMethods") }),
+        el("a", { href: "#hours", textContent: t("myHours") }))),
   };
 }
 
@@ -61,7 +63,7 @@ function addExamples(app) {
     subject.difficulty = difficulty;
     subject.dates = dates.map(([type, days, weight, numbers]) => {
       const date = createDate({ type, date: addDays(new Date(), days), weight });
-      return { ...date, plan: numbers ? createPlan(numbers, date.date) : null };
+      return { ...date, plan: numbers ? createPlan(numbers, date.date, new Date(), null, app.state.week) : null };
     });
     app.state.subjects.push(subject);
   }

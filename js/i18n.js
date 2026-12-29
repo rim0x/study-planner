@@ -128,6 +128,20 @@ export const TEXT = {
     allDoneText: "You finished everything. Enjoy the rest of your day.",
     reviewAll: "Review everything",
 
+    aboutTimeADay: "About {time} a day",
+    sessionsToday: "How to split today",
+    nextDays: "The next days",
+    myHours: "My free hours",
+    hoursQuestion: "How many hours are you free each day?",
+    hoursHint: "Busy days get less work and free days get more. Enter 0 for a day off.",
+    sameEveryDay: "Make every day the same",
+    hoursSaved: "Saved. Your study plans follow your hours.",
+    dayOff: "Day off",
+    dayOffText: "Nothing to study today. Enjoy your day.",
+    tooFull: "That’s more than your free time today ({time}). Start with the first one on the list.",
+    errorHours: "Enter hours from 0 to 16, such as 2 or 1.5.",
+    errorNoHours: "Keep at least one day with some free time.",
+
     allMethods: "Study methods",
     recommended: "Recommended: {method}",
     method_memorize: "Active recall",
@@ -297,6 +311,20 @@ export const TEXT = {
     allDone: "Tout est fait pour aujourd’hui",
     allDoneText: "Tu as tout terminé. Profite du reste de ta journée.",
     reviewAll: "Tout réviser",
+
+    aboutTimeADay: "Environ {time} par jour",
+    sessionsToday: "Comment répartir aujourd’hui",
+    nextDays: "Les prochains jours",
+    myHours: "Mes heures libres",
+    hoursQuestion: "Combien d’heures libres as-tu chaque jour ?",
+    hoursHint: "Les jours chargés auront moins de travail, et les jours libres en auront plus. Mets 0 pour un jour de repos.",
+    sameEveryDay: "Rendre tous les jours égaux",
+    hoursSaved: "Enregistré. Tes plans suivent tes heures libres.",
+    dayOff: "Jour de repos",
+    dayOffText: "Rien à étudier aujourd’hui. Profite de ta journée.",
+    tooFull: "C’est plus que ton temps libre aujourd’hui ({time}). Commence par la première matière de la liste.",
+    errorHours: "Entre des heures de 0 à 16, par exemple 2 ou 1,5.",
+    errorNoHours: "Garde au moins un jour avec du temps libre.",
 
     allMethods: "Méthodes d’étude",
     recommended: "Méthode conseillée : {method}",
@@ -468,6 +496,20 @@ export const TEXT = {
     allDoneText: "أكملت كل ما عليك. استمتع ببقية يومك.",
     reviewAll: "مراجعة كل شيء",
 
+    aboutTimeADay: "حوالي {time} في اليوم",
+    sessionsToday: "كيف تقسّم وقت اليوم",
+    nextDays: "الأيام القادمة",
+    myHours: "ساعات فراغي",
+    hoursQuestion: "كم ساعة فراغ لديك كل يوم؟",
+    hoursHint: "الأيام المزدحمة تأخذ عملًا أقل، وأيام الفراغ تأخذ أكثر. أدخل 0 ليوم راحة.",
+    sameEveryDay: "جعل كل الأيام متساوية",
+    hoursSaved: "تم الحفظ. خططك تتبع الآن ساعات فراغك.",
+    dayOff: "يوم راحة",
+    dayOffText: "لا شيء للدراسة اليوم. استمتع بيومك.",
+    tooFull: "هذا أكثر من وقت فراغك اليوم ({time}). ابدأ بأول مادة في القائمة.",
+    errorHours: "أدخل ساعات بين 0 و16، مثل 2 أو 1.5.",
+    errorNoHours: "اترك يومًا واحدًا على الأقل فيه وقت فراغ.",
+
     allMethods: "طرق الدراسة",
     recommended: "الطريقة المقترحة: {method}",
     method_memorize: "الاسترجاع النشط",
@@ -556,6 +598,12 @@ export function formatPercent(lang, number) {
 
 export function formatDayCount(lang, days) {
   return new Intl.NumberFormat(LANGUAGES[lang].locale, { style: "unit", unit: "day", unitDisplay: "long" }).format(days);
+}
+
+// 1 -> "Monday". 4 January 1970 was a Sunday, so day 0 is Sunday.
+export function formatWeekday(lang, day) {
+  const name = new Intl.DateTimeFormat(LANGUAGES[lang].locale, { weekday: "long" }).format(new Date(1970, 0, 4 + day));
+  return name[0].toLocaleUpperCase(lang) + name.slice(1);
 }
 
 // 40 -> "40 minutes", 85 -> "1 hour 25 minutes"

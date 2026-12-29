@@ -51,7 +51,7 @@ export function picture() {
 }
 
 export function homePage({ t, state }) {
-  const hasPlan = todayTasks(state.subjects).length > 0;
+  const hasPlan = todayTasks(state.subjects, new Date(), state.week).length > 0;
   return {
     title: null,
     content: el("div", { className: "home" },

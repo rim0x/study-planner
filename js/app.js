@@ -2,7 +2,7 @@
 //   the address says which page -> we draw that page ->
 //   the user changes something -> commit() saves it and draws again.
 
-import { translate, pickLanguage, formatDate, formatDays, formatPercent, formatMinutes, formatDayCount, LANGUAGES } from "./i18n.js";
+import { translate, pickLanguage, formatDate, formatDays, formatPercent, formatMinutes, formatDayCount, formatWeekday, LANGUAGES } from "./i18n.js";
 import { load, save } from "./storage.js";
 import { readAddress } from "./router.js";
 import { daysUntil } from "./subjects.js";
@@ -17,30 +17,33 @@ import { planPage } from "./pages/plan.js";
 import { progressPage } from "./pages/progress.js";
 import { todayPage } from "./pages/today.js";
 import { methodsPage } from "./pages/methods.js";
+import { hoursPage } from "./pages/hours.js";
 import { lookPage, THEMES } from "./pages/look.js";
 
 const PAGES = {
   home: homePage, subjects: subjectsPage, subject: subjectPage,
   date: datePage, about: aboutPage, setup: setupPage, plan: planPage,
-  progress: progressPage, today: todayPage, methods: methodsPage, look: lookPage,
+  progress: progressPage, today: todayPage, methods: methodsPage, look: lookPage, hours: hoursPage,
 };
 
 const saved = load();
 const state = {
   lang: pickLanguage(saved.lang, navigator.languages),
   theme: THEMES.includes(saved.theme) ? saved.theme : "blue",
+  week: saved.week, // free hours, or null (see week.js)
   subjects: saved.subjects,
 };
 
 // Everything a page is allowed to use. Each page receives this object.
 const app = {
   state,
-  lastPage: "#home", // where "Colours and language" and "Study methods" go back to
+  lastPage: "#home", // where pages such as "Colours and language" go back to
   t: (key, values) => translate(state.lang, key, values),
   formatDate: (date) => formatDate(state.lang, date),
   daysFromNow: (date) => formatDays(state.lang, daysUntil(date)),
   formatDayCount: (days) => formatDayCount(state.lang, days),
   formatMinutes: (minutes) => formatMinutes(state.lang, minutes),
+  formatWeekday: (day) => formatWeekday(state.lang, day),
   formatPercent: (number) => formatPercent(state.lang, number),
 
   // "Exam", "Exam (chapters 1 to 4)", or just the note when the type is "other".
@@ -82,7 +85,7 @@ function draw() {
   if (dateId && !item) return location.replace(`#subject-${subjectId}`);
 
   if (["plan", "progress"].includes(page) && !item.plan) return location.replace(`#setup-${subjectId}-${dateId}`);
-  if (!["look", "methods", "progress"].includes(page)) app.lastPage = location.hash || "#home";
+  if (!["look", "methods", "progress", "hours"].includes(page)) app.lastPage = location.hash || "#home";
 
   const { title, back, cover, heading, content } = PAGES[page](app, { subject, item });
 

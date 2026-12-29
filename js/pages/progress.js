@@ -6,7 +6,8 @@ import { checkLearned, readPlan, setLearned } from "../plan.js";
 export function progressPage(app, { subject, item }) {
   const { t } = app;
   const { plan } = item;
-  const info = readPlan(plan, item.date);
+  const { week } = app.state;
+  const info = readPlan(plan, item.date, new Date(), week);
   const planAddress = `#plan-${subject.id}-${item.id}`;
   // Go back to where the user came from: today's list or the plan.
   const back = app.lastPage === "#today" ? "#today" : planAddress;
@@ -38,8 +39,8 @@ export function progressPage(app, { subject, item }) {
         check: ({ learned }) => checkLearned(learned, plan.amount),
         onValid: ({ learned }) => {
           const before = { ...plan };
-          setLearned(plan, learned);
-          const reached = !info.doneToday && readPlan(plan, item.date).doneToday;
+          setLearned(plan, learned, item.date, new Date(), week);
+          const reached = !info.doneToday && readPlan(plan, item.date, new Date(), week).doneToday;
           app.commit(back);
           app.toast(t(reached ? "goalReached" : "progressSaved"), () => { item.plan = before; app.commit(); });
         },

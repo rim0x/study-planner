@@ -25,7 +25,7 @@ export function subjectPage(app, { subject }) {
     return item.plan
       ? el("a", { className: "plan-link", href: `#plan-${address}` },
         el("span", { textContent: t("studyPlan") }),
-        el("strong", { textContent: t("timeADay", { time: app.formatMinutes(toMinutes(item.plan.goal, item.plan.each)) }) }))
+        el("strong", { textContent: t(app.state.week ? "aboutTimeADay" : "timeADay", { time: app.formatMinutes(toMinutes(item.plan.goal, item.plan.each)) }) }))
       : el("a", { className: "plan-link new", href: `#setup-${address}`, textContent: t("makePlan") });
   }
 

@@ -27,8 +27,8 @@ test("a fifth of the days is kept for review, at least one when there is time", 
 });
 
 test("the day before the exam everything left has to fit in one day", () => {
-  assert.equal(dailyGoal(50, 1), 50);
-  assert.equal(dailyGoal(50, 0), 0);
+  assert.equal(dailyGoal(50, [1]), 50);
+  assert.equal(dailyGoal(50, []), 0);
 });
 
 test("whoever studies every day always finishes before the exam and is never called late", () => {
@@ -48,7 +48,7 @@ test("whoever studies every day always finishes before the exam and is never cal
 
 test("entering part of the day moves the percentage and leaves the rest for later", () => {
   const plan = biology();
-  setLearned(plan, "5", start);
+  setLearned(plan, "5", exam, start);
   const info = readPlan(plan, exam, start);
   assert.equal(info.progress, 0.02);
   assert.equal(info.learnedToday, 5);
@@ -59,7 +59,7 @@ test("entering part of the day moves the percentage and leaves the rest for late
 
 test("Done after entering a part only adds the missing part", () => {
   const plan = biology();
-  setLearned(plan, 5, start);
+  setLearned(plan, 5, exam, start);
   markDone(plan, exam, start);
   assert.equal(plan.learned, 12);
   markDone(plan, exam, start);
@@ -68,16 +68,16 @@ test("Done after entering a part only adds the missing part", () => {
 
 test("reaching the goal ticks the day, and correcting it removes the tick", () => {
   const plan = biology();
-  setLearned(plan, 12, start);
+  setLearned(plan, 12, exam, start);
   assert.equal(readPlan(plan, exam, start).doneToday, true);
-  setLearned(plan, 4, start);
+  setLearned(plan, 4, exam, start);
   assert.equal(readPlan(plan, exam, start).doneToday, false);
   assert.equal(readPlan(plan, exam, start).remainingToday, 8);
 });
 
 test("learning more than the goal counts, and the next day starts fresh", () => {
   const plan = biology();
-  setLearned(plan, 30, start);
+  setLearned(plan, 30, exam, start);
   const tomorrow = readPlan(plan, exam, later(1));
   assert.equal(tomorrow.learnedToday, 0);
   assert.equal(tomorrow.remainingToday, 12);
@@ -86,7 +86,7 @@ test("learning more than the goal counts, and the next day starts fresh", () => 
 
 test("lowering a wrong total from another day never gives a negative day", () => {
   const plan = { ...biology(), learned: 50 };
-  setLearned(plan, 20, start);
+  setLearned(plan, 20, exam, start);
   assert.equal(readPlan(plan, exam, start).learnedToday, 0);
 });
 

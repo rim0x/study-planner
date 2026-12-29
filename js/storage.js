@@ -2,6 +2,7 @@
 
 import { KINDS, DIFFICULTIES, COLORS, checkName, checkDate, createDate, isRealDate, makeId } from "./subjects.js";
 import { checkPlan, createPlan } from "./plan.js";
+import { checkWeek } from "./week.js";
 
 const KEY = "study-planner";
 const oneOf = (list, value) => (list.includes(value) ? value : null);
@@ -11,7 +12,7 @@ function upgradeDate(item) {
   return "title" in item ? { ...item, type: "other", note: String(item.title) } : item;
 }
 
-function cleanPlan(plan, date) {
+function cleanPlan(plan, date, week) {
   // The kind and difficulty belong to the subject, so any valid ones do for this check.
   if (!plan || checkPlan({ ...plan, kind: KINDS[0], difficulty: DIFFICULTIES[0] }) !== null) return null;
   // Version 3 of the site counted minutes (`done`) instead of things (`learned`).
@@ -19,12 +20,12 @@ function cleanPlan(plan, date) {
   if (!Number.isInteger(learned) || learned < 0) return null;
   const day = isRealDate(plan.day?.date) && Number.isInteger(plan.day.start) ? plan.day : null;
   const lastDone = isRealDate(plan.lastDone) ? plan.lastDone : null;
-  const fresh = createPlan(plan, date, new Date(), { learned, day, lastDone });
+  const fresh = createPlan(plan, date, new Date(), { learned, day, lastDone }, week);
   return { ...fresh, goal: Number.isInteger(plan.goal) && plan.goal > 0 ? plan.goal : fresh.goal };
 }
 
 // Keeps only what still makes sense, so one damaged entry cannot stop the site from opening.
-export function cleanSubjects(list) {
+export function cleanSubjects(list, week = null) {
   if (!Array.isArray(list)) return [];
   return list
     .filter((item) => item && checkName(item.name) === null)
@@ -41,7 +42,7 @@ export function cleanSubjects(list) {
         .map((date) => ({
           ...createDate({ ...date, note: String(date.note ?? "") }),
           id: /^\w+$/.test(date.id) ? date.id : makeId(),
-          plan: oneOf(KINDS, item.kind) ? cleanPlan(date.plan, date.date) : null,
+          plan: oneOf(KINDS, item.kind) ? cleanPlan(date.plan, date.date, week) : null,
         })),
     }));
 }
@@ -49,16 +50,17 @@ export function cleanSubjects(list) {
 export function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY)) ?? {};
-    return { lang: saved.lang, theme: saved.theme, subjects: cleanSubjects(saved.subjects ?? saved.courses) };
+    const week = checkWeek(saved.week) === null ? saved.week.map(Number) : null;
+    return { lang: saved.lang, theme: saved.theme, week, subjects: cleanSubjects(saved.subjects ?? saved.courses, week) };
   } catch {
-    return { subjects: [] };
+    return { week: null, subjects: [] };
   }
 }
 
 // Returns false when the browser refuses to save (private mode, storage full).
-export function save({ lang, theme, subjects }) {
+export function save({ lang, theme, week, subjects }) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ version: 2, lang, theme, subjects }));
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, lang, theme, week, subjects }));
     return true;
   } catch {
     return false;

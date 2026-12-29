@@ -311,3 +311,19 @@ legend { margin-block-end: 0.6rem; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Free hours ---------- */
+
+.week { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 1rem; }
+
+.next-days { width: 100%; display: grid; gap: 0.6rem; }
+.next-days li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 11rem); align-items: center; gap: 0.9rem; }
+.next-days .day { font-weight: 600; }
+.day-track { height: 0.9rem; border-radius: 0.3rem; background: var(--glow); overflow: hidden; }
+.day-track .fill { height: 100%; background: var(--button); }
+.day-track .fill.review { background: var(--line); }
+
+@media (max-width: 34rem) {
+  .next-days li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.9rem; }
+  .day-track { grid-column: 1 / -1; grid-row: 2; }
+}

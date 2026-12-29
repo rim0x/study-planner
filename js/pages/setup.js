@@ -24,7 +24,7 @@ export function setupPage(app, { subject, item }) {
     onValid: (values) => {
       subject.kind = values.kind;
       subject.difficulty = values.difficulty;
-      item.plan = createPlan(values, item.date, new Date(), plan);
+      item.plan = createPlan(values, item.date, new Date(), plan, app.state.week);
       app.commit(`#plan-${subject.id}-${item.id}`);
     },
   },

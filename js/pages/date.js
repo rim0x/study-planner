@@ -22,7 +22,7 @@ export function datePage(app, { subject, item }) {
           if (item) {
             const moved = item.date !== date.date;
             Object.assign(item, date, { id: item.id });
-            if (moved && item.plan) item.plan = createPlan(item.plan, item.date, new Date(), item.plan);
+            if (moved && item.plan) item.plan = createPlan(item.plan, item.date, new Date(), item.plan, app.state.week);
           } else {
             subject.dates.push({ ...date, plan: null });
           }

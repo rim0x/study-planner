@@ -4,7 +4,7 @@
 //   #plan-a1-b2      -> { page: "plan", subjectId: "a1", dateId: "b2" }
 // Because each page has its own address, the Back button and bookmarks work.
 
-const PAGES = ["subjects", "subject", "about", "date", "setup", "plan", "progress", "today", "methods", "look"];
+const PAGES = ["subjects", "subject", "about", "date", "setup", "plan", "progress", "today", "methods", "look", "hours"];
 const NEEDS_SUBJECT = ["subject", "about", "date", "setup", "plan", "progress"];
 const NEEDS_DATE = ["setup", "plan", "progress"];
 
